@@ -1,0 +1,138 @@
+# Пункт 2: Язык ассемблера в формате YAML
+# Пункт 6: Программа для тестов из спецификации
+
+program:
+  name: "Test program for UVM variant 14"
+  description: "Тестирование всех команд спецификации и операций"
+  
+  # Регистры (8 регистров по 3 бита каждый)
+  registers: 8
+  
+  # Пункт 6: Тестовые команды из спецификации
+  spec_tests:
+    # Тест 1: CONST R6, 645 (из спецификации)
+    - command: "CONST"
+      args: [6, 645]
+      expected_bytes: "2a148001"
+    
+    # Тест 2: LOAD R1, R1, 33 (из спецификации)
+    - command: "LOAD"
+      args: [1, 1, 33]
+      expected_bytes: "4c42"
+    
+    # Тест 3: STORE R6, 445 (из спецификации)
+    - command: "STORE"
+      args: [6, 445]
+      expected_bytes: "756f00"
+    
+    # Тест 4: SQRT R6, R6, 9 (из спецификации)
+    - command: "SQRT"
+      args: [6, 6, 9]
+      expected_bytes: "486c"
+  
+  # Основные команды программы
+  commands:
+    # Инициализация
+    - command: "CONST"
+      args: [0, 100]
+      comment: "Загружаем 100 в регистр 0"
+    
+    - command: "CONST"
+      args: [1, 200]
+      comment: "Загружаем 200 в регистр 1"
+    
+    # Пункт 2.6: Тест копирования массива
+    # Записываем массив [10, 20, 30, 40, 50] по адресу 100
+    - command: "CONST"
+      args: [2, 10]
+    
+    - command: "STORE"
+      args: [2, 100]
+      comment: "memory[100] = 10"
+    
+    - command: "CONST"
+      args: [2, 20]
+    
+    - command: "STORE"
+      args: [2, 101]
+      comment: "memory[101] = 20"
+    
+    - command: "CONST"
+      args: [2, 30]
+    
+    - command: "STORE"
+      args: [2, 102]
+      comment: "memory[102] = 30"
+    
+    - command: "CONST"
+      args: [2, 40]
+    
+    - command: "STORE"
+      args: [2, 103]
+      comment: "memory[103] = 40"
+    
+    - command: "CONST"
+      args: [2, 50]
+    
+    - command: "STORE"
+      args: [2, 104]
+      comment: "memory[104] = 50"
+    
+    # Копируем массив из 100-104 в 200-204
+    - command: "CONST"
+      args: [3, 100]
+      comment: "Указатель на исходный массив"
+    
+    - command: "CONST"
+      args: [4, 200]
+      comment: "Указатель на целевой массив"
+    
+    # Копирование (упрощенное, без цикла)
+    - command: "LOAD"
+      args: [5, 3, 0]
+      comment: "Загружаем memory[100] в R5"
+    
+    - command: "STORE"
+      args: [5, 200]
+      comment: "Сохраняем в memory[200]"
+    
+    - command: "LOAD"
+      args: [5, 3, 1]
+    
+    - command: "STORE"
+      args: [5, 201]
+    
+    - command: "LOAD"
+      args: [5, 3, 2]
+    
+    - command: "STORE"
+      args: [5, 202]
+    
+    - command: "LOAD"
+      args: [5, 3, 3]
+    
+    - command: "STORE"
+      args: [5, 203]
+    
+    - command: "LOAD"
+      args: [5, 3, 4]
+    
+    - command: "STORE"
+      args: [5, 204]
+    
+    # Пункт 3.2: Тест команды sqrt()
+    - command: "CONST"
+      args: [6, 25]
+      comment: "Загружаем 25 в R6 для sqrt теста"
+    
+    - command: "SQRT"
+      args: [6, 7, 300]
+      comment: "Вычисляем sqrt(25) = 5, результат в memory[R7+300] = memory[300]"
+    
+    - command: "CONST"
+      args: [6, 144]
+      comment: "Загружаем 144 в R6"
+    
+    - command: "SQRT"
+      args: [6, 7, 301]
+      comment: "Вычисляем sqrt(144) = 12, результат в memory[301]"
